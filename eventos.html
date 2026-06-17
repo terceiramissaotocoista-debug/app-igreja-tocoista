@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividades e Eventos - Igreja Tocoísta</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: #2c3e50;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .conteudo {
+            max-width: 500px;
+            width: 100%;
+        }
+        h2 {
+            color: #1b5e20;
+            text-align: center;
+            border-bottom: 2px solid #1b5e20;
+            padding-bottom: 10px;
+        }
+        
+        /* Caixa do Cartaz/Evento */
+        .cartaz-evento {
+            background-color: #f1f8e9;
+            border: 1px solid #c5e1a5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .data-evento {
+            display: inline-block;
+            background-color: #009688;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .cartaz-evento h3 {
+            margin: 5px 0;
+            color: #1b5e20;
+        }
+        .cartaz-evento p {
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        .btn-voltar {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            background-color: #1b5e20;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .btn-voltar:hover { background-color: #144317; }
+    </style>
+</head>
+<body>
+
+    <div class="conteudo">
+        <h2>Atividades & Eventos</h2>
+        <p style="text-align: center; font-style: italic;">Fique por dentro das festividades, cultos especiais e ações sociais.</p>
+
+        {% for evento in eventos %}
+        <div class="cartaz-evento">
+            <span class="data-evento">{{ evento.data }}</span>
+            <h3>{{ evento.titulo }}</h3>
+            <p>{{ evento.descricao }}</p>
+        </div>
+        {% endfor %}
+
+        <a href="/" class="btn-voltar">← Voltar ao Menu Principal</a>
+    </div>
+
+</body>
+</html>

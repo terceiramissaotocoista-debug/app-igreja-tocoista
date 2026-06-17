@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Momentos - Igreja Tocoísta</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f7;
+            color: #2c3e50;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #1b5e20; /* Verde Tocoísta */
+            color: #ffffff;
+            width: 100%;
+            text-align: center;
+            padding: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .btn-voltar {
+            position: absolute;
+            left: 20px;
+            top: 25px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn-voltar:hover { background-color: rgba(255, 255, 255, 0.3); }
+
+        header h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
+
+        .container {
+            max-width: 600px;
+            width: 90%;
+            margin: 30px 0;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid #d4af37; /* Detalhe em Dourado */
+        }
+
+        .intro-galeria {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* --- GRELHA DA GALERIA RECURSIVA --- */
+        .grid-galeria {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 fotos por linha no telemóvel */
+            gap: 15px;
+        }
+
+        .item-foto {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            aspect-ratio: 4 / 3; /* Mantém todas as fotos com a mesma proporção */
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .item-foto:hover { transform: scale(1.03); }
+
+        .item-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .legenda-foto {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(27, 94, 32, 0.85); /* Fundo verde transparente */
+            color: #ffffff;
+            font-size: 11px;
+            text-align: center;
+            padding: 6px 0;
+            font-weight: bold;
+        }
+
+        /* --- SISTEMA DE VISUALIZAÇÃO EM GRANDE (MODAL) --- */
+        .modal {
+            display: none; /* Escondido por padrão */
+            position: fixed;
+            z-index: 100;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-conteudo {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(255,255,255,0.1);
+        }
+
+        .btn-fechar {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: #ffffff;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #7f8c8d;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="btn-voltar">← Voltar</a>
+        <h1>Galeria de Momentos</h1>
+    </header>
+
+    <div class="container">
+        <p class="intro-galeria">
+            Registo visual das atividades, cultos e momentos marcantes de comunhão e reconciliação na nossa igreja provincial da Huíla-Lubango.
+        </p>
+
+        <div class="grid-galeria">
+            <div class="item-foto" onclick="abrirFoto(this)">
+                <img src="/static/união1.jpg" alt="Culto de Reconciliação - Momento 1">
+                <div class="legenda-foto">Comunhão Escolar</div>
+            </div>
+            <div class="item-foto" onclick="abrirFoto(this)">
+                <img src="/static/união2.jpg" alt="Culto de Reconciliação - Momento 2">
+                <div class="legenda-foto">Palavra Pastoral</div>
+            </div>
+            <div class="item-foto" onclick="abrirFoto(this)">
+                <img src="/static/união3.jpg" alt="Culto de Reconciliação - Momento 3">
+                <div class="legenda-foto">União entre Irmãos</div>
+            </div>
+            <div class="item-foto" onclick="abrirFoto(this)">
+                <img src="/static/união4.jpg" alt="Culto de Reconciliação - Momento 4">
+                <div class="legenda-foto">Fé e Clamor</div>
+            </div>
+            <div class="item-foto" onclick="abrirFoto(this)">
+                <img src="/static/união5.jpg" alt="Culto de Reconciliação - Momento 5">
+                <div class="legenda-foto">Juventude Tocoísta</div>
+            </div>
+            <div class="item-foto" onclick="abrirFoto(this)">
+                <img src="/static/união6.jpg" alt="Culto de Reconciliação - Momento 6">
+                <div class="legenda-foto">Coral Provincial</div>
+            </div>
+            <div class="item-foto" onclick="abrirFoto(this)">
+                <img src="/static/união7.jpg" alt="Culto de Reconciliação - Momento 7">
+                <div class="legenda-foto">Oração Coletiva</div>
+            </div>
+            <div class="item-foto" onclick="abrirFoto(this)">
+                <img src="/static/união8.jpg" alt="Culto de Reconciliação - Momento 8">
+                <div class="legenda-foto">Terceira Missão</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="janelaModal" class="modal" onclick="fecharFoto()">
+        <span class="btn-fechar">&times;</span>
+        <img class="modal-conteudo" id="imagemAmpliada">
+    </div>
+
+    <footer>
+        Igreja de Nosso Senhor Jesus Cristo no Mundo - Terceira Missão
+    </footer>
+
+    <script>
+        function abrirFoto(elemento) {
+            var srcOriginal = elemento.getElementsByTagName('img')[0].src;
+            document.getElementById("imagemAmpliada").src = srcOriginal;
+            document.getElementById("janelaModal").style.display = "flex";
+        }
+
+        function fecharFoto() {
+            document.getElementById("janelaModal").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>

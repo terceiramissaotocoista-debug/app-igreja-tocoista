@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Nosso Dirigente - Igreja Tocoísta</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f7;
+            color: #2c3e50;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #1b5e20; /* Verde Tocoísta */
+            color: #ffffff;
+            width: 100%;
+            text-align: center;
+            padding: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .btn-voltar {
+            position: absolute;
+            left: 20px;
+            top: 25px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn-voltar:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        header h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
+
+        .container {
+            max-width: 550px;
+            width: 90%;
+            margin: 30px 0;
+            background: #ffffff;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid #4a90e2; /* Detalhe em Azul Claro (cor do botão na Home) */
+            text-align: center;
+        }
+
+        /* --- MOLDURA AJUSTADA PARA A FOTO REAL --- */
+        .foto-dirigente-container {
+            width: 160px; /* Aumentado ligeiramente para dar mais destaque */
+            height: 160px;
+            background-color: #e0e0e0;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            border: 3px solid #d4af37; /* Borda dourada solene */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .foto-dirigente-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Garante que preenche o círculo sem distorcer */
+            object-position: center top; /* Foca na parte superior (rosto) */
+        }
+
+        .nome-dirigente {
+            color: #1b5e20;
+            font-size: 22px;
+            margin: 10px 0 5px 0;
+            font-weight: bold;
+        }
+
+        .cargo-dirigente {
+            font-size: 15px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .biografia {
+            line-height: 1.6;
+            font-size: 15px;
+            text-align: justify;
+            color: #34495e;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 20px;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #7f8c8d;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="btn-voltar">← Voltar</a>
+        <h1>O Nosso Dirigente</h1>
+    </header>
+
+    <div class="container">
+        
+        <div class="foto-dirigente-container">
+            <img src="{{ url_for('static', filename='foto-dirigente.JPEG') }}" alt="Sua Eminência Bispo Manuel Apanguela Matias">
+        </div>
+
+        <div class="nome-dirigente">Sua Santidade Simão Gonçalves Toco</div>
+        <div class="cargo-dirigente">Líder Espiritual da igreja</div>
+
+        <div class="biografia">
+            <p>Sob a sua leadership e compromisso eclesiástico, a igreja tem trilhado um caminho focado no resgate dos valores cristãos fundamentais, promovendo ativamente a Reconciliação Espiritual e a União Total entre todos os irmãos.</p>
+            <p>Com uma dedicação incansável à pregação da palavra e ao bem-estar social da nossa comunidade, o nosso dirigente guia o rebanho com mansidão, sabedoria e fidelidade à herança espiritual deixada pelo Profeta Simão Gonçalves Toco.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        Igreja de Nosso Senhor Jesus Cristo no Mundo - Terceira Missão
+    </footer>
+
+</body>
+</html>

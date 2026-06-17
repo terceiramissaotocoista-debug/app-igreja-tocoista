@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicativo Igreja Tocoísta - União & Reconciliação</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f7;
+            color: #2c3e50;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        header {
+            background-color: #1b5e20; /* Verde Tocoísta */
+            color: #ffffff;
+            width: 100%;
+            text-align: center;
+            padding: 25px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* --- MOLDURA DO LOGO CORRIGIDA --- */
+        .logo-container {
+            width: 180px;
+            height: 85px;
+            background: #ffffff; 
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #d4af37; /* Borda dourada */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            padding: 5px;
+        }
+
+        .logo-igreja {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        header h1 { margin: 0; font-size: 20px; letter-spacing: 1px; max-width: 90%; }
+        header h2 { margin: 5px 0 0 0; font-size: 16px; font-weight: normal; opacity: 0.9; }
+        header p { margin: 5px 0 0 0; font-size: 13px; opacity: 0.8; font-style: italic; }
+
+        /* --- SECÇÃO PRINCIPAL --- */
+        .main-content {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 30px 0 10px 0;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .fundo-animado {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            background-size: cover;
+            background-position: center;
+            animation: carrosselFotosReais 40s infinite;
+            filter: blur(4px) brightness(0.35);
+            transition: background-image 2s ease-in-out;
+        }
+
+        @keyframes carrosselFotosReais {
+            0%, 10%    { background-image: url('/static/união1.jpg'); }
+            12.5%, 22.5% { background-image: url('/static/união2.jpg'); }
+            25%, 35%   { background-image: url('/static/união3.jpg'); }
+            37.5%, 47.5% { background-image: url('/static/união4.jpg'); }
+            50%, 60%   { background-image: url('/static/união5.jpg'); }
+            62.5%, 72.5% { background-image: url('/static/união6.jpg'); }
+            75%, 85%   { background-image: url('/static/união7.jpg'); }
+            87.5%, 100% { background-image: url('/static/união8.jpg'); }
+        }
+
+        .container {
+            position: relative;
+            max-width: 480px;
+            width: 90%;
+            z-index: 2;
+        }
+
+        .mensagem-do-dia {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid #1b5e20;
+            color: #1b5e20;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .mensagem-do-dia h3 { margin-top: 0; }
+
+        /* --- BOTÕES --- */
+        .botao {
+            display: block;
+            color: #ffffff;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .botao:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.3); }
+
+        .btn-uniao { background-color: #2980b9; }
+        .btn-historial { background-color: #8d6e63; }
+        .btn-livro { background-color: #5d4037; }
+        .btn-eventos { background-color: #009688; }
+        .btn-galeria { background-color: #d4af37; color: #1b5e20; }
+        .btn-dirigente { background-color: #4a90e2; }
+        .btn-facebook { background-color: #3b5998; }
+
+        /* --- ESTILO DO RODAPÉ CORRIGIDO --- */
+        footer {
+            background-color: #111111;
+            color: #bdc3c7;
+            width: 100%;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            border-top: 2px solid #d4af37;
+            z-index: 10;
+        }
+        
+        footer strong {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='Logo-igreja.png') }}" alt="Logótipo INSJCM" class="logo-igreja">
+        </div>
+        <h1>Igreja de Nosso Senhor Jesus Cristo no Mundo</h1>
+        <h2>Os Tocoistas</h2>
+        <p>Terceira Missão</p>
+        <p>Reconciliação Espiritual e União Total da Igreja</p>
+    </header>
+
+    <div class="main-content">
+        <div class="fundo-animado"></div>
+
+        <div class="container">
+            <div class="mensagem-do-dia">
+                <h3>Mensagem de Reflexão</h3>
+                <p>"Quão bom e quão suave é que os irmãos vivam em união." - Salmos 133:1</p>
+            </div>
+
+            <a href="/uniao" class="botao btn-uniao">União e Reconciliação</a>
+            <a href="/historial" class="botao btn-historial">Historial da Igreja</a>
+            <a href="/livro" class="botao btn-livro">Manual de Doutrina (Bispo Manuel Apanguela Matias)</a>
+            <a href="/eventos" class="botao btn-eventos">Actividades & Eventos</a>
+            
+            <a href="/galeria" class="botao btn-galeria">📸 Galeria de Momentos</a>
+            
+            <a href="/dirigente" class="botao btn-dirigente">O Nosso Dirigente</a>
+            <a href="https://www.facebook.com" target="_blank" class="botao btn-facebook">Acompanhar no Facebook</a>
+        </div>
+    </div>
+
+    <footer>
+        Igreja de Nosso Senhor Jesus Cristo no Mundo - Terceira Missão | Desenvolvido por <strong>Zorobabel Matias</strong>
+    </footer>
+
+</body>
+</html>
